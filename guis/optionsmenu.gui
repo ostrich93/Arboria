@@ -142,14 +142,14 @@ widget root {
 	listbox		bindingOptions {
 		visible			0
 		position		0, 48
-		size			300, 372
+		size			600, 288
 		hoverColor		255,255,255,128
 		itemCount		7
 		displayCount	6
 		itemSpacing		0
 		itemSize		48
 		widget		confirmRow {
-			size		300, 48
+			size		600, 48
 			textButton	confirmLabel {
 				size		300, 48
 				clickable	0
@@ -162,12 +162,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	confirmOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		cancelRow {
-			size		300, 48
+			size		600, 48
 			textButton	cancelLabel {
 				size		300, 48
 				clickable	0
@@ -180,12 +180,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	cancelOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		unitMenuRow {
-			size		300, 48
+			size		600, 48
 			textButton	unitMenuLabel {
 				size		300, 48
 				clickable	0
@@ -198,12 +198,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	unitMenuOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		helpRow {
-			size		300, 48
+			size		600, 48
 			textButton	helpLabel {
 				size		300, 48
 				clickable	0
@@ -216,12 +216,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	helpOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		leftShiftRow {
-			size		300, 48
+			size		600, 48
 			textButton	leftShiftLabel {
 				size		300, 48
 				clickable	0
@@ -234,12 +234,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	leftShiftOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		rightShiftRow {
-			size		300, 48
+			size		600, 48
 			textButton	rightShiftLabel {
 				size		300, 48
 				clickable	0
@@ -252,12 +252,12 @@ widget root {
 				borderSize	1
 			}
 			graphicButton	rightShiftOption {
-				position	300, 48
-				size		300, 48
+				position	300, 0
+				size		48, 48
 			}
 		}
 		widget		restoreDefaultBindingsRow {
-			size		300, 48
+			size		600, 48
 			textButton	restoreDefaultBindingsLabel {
 				size		300, 48
 				clickable	0
@@ -271,6 +271,7 @@ widget root {
 			}
 			textButton	restoreDefaultBindingsButton {
 				size		300, 48
+				position	300, 0
 				font		"logotypegothicregular.ttf"
 				fontSize	24
 				text		"Restore Defaults"

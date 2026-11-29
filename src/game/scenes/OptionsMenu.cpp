@@ -162,6 +162,8 @@ namespace Arboria {
 		TextButton* restoreDefaultBindingsButton = restoreDefaultBindingsRow->findWidget<TextButton>("restoreDefaultBindingsButton");
 		restoreDefaultBindingsButton->addCallback(ACTION_CONFIRM, handleRestoreDefaultBindings);
 
+		parseBindings();
+
 		return true;
 	}
 
