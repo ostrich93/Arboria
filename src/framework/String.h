@@ -116,6 +116,8 @@ namespace Arboria {
 			String& stripFileExtension();
 			String& setFileExtension(const char* extension);
 
+			void stripTrailingWhitespace();
+
 			static int getHash(const char* string);
 			static int getHash(const char* string, int length);
 			static int getCaseInsensitiveHash(const char* string);
@@ -130,6 +132,8 @@ namespace Arboria {
 			static int iCompareN(const char* s1, const char* s2, size_t n);
 			static void append(char* dest, const char* src, int destsize);
 			static void copyN(char* dest, const char* src, size_t n);
+			static int snPrintf(char* dest, int _size, const char* fmt, ...);
+			static int vsnPrintf(char* dest, int _size, const char* fmt, va_list ap);
 			static int length(const char* str);
 			static char* toLower(char* str);
 			static char* toUpper(char* str);
@@ -148,6 +152,9 @@ namespace Arboria {
 
 			void reallocate(int amount, bool keepOld);
 			int dynamicMemoryUsed() const;
+
+			static String format(const char* fmt, ...);
+			static String vFormat(const char* fmt, va_list argptr);
 
 			static const char emptyString[1];
 		protected:
@@ -179,7 +186,10 @@ namespace Arboria {
 
 		m_data = new StringData;
 		ensureAllocated(len + 1, false);
-		strncpy(m_data->data, oldData->data, static_cast<size_t>(len) + 1);
+		if (oldData->data != NULL)
+			strncpy(m_data->data, oldData->data, static_cast<size_t>(len) + 1);
+		else //if the data is an empty string (e.g. when it is cleared)
+			memset(m_data->data, 0, static_cast<size_t>(len) + 1);
 		m_data->len = len;
 		oldData->deleteReference();
 	}
@@ -269,8 +279,8 @@ namespace Arboria {
 		char text[64];
 		int l;
 
-		sprintf(text, "%d", i);
-		l = static_cast<int>(strlen(text));
+		l = sprintf(text, "%d", i);
+		//l = static_cast<int>(strlen(text));
 		ensureAllocated(l + 1);
 		strcpy(m_data->data, text);
 		m_data->len = l;
@@ -280,8 +290,8 @@ namespace Arboria {
 		char text[64];
 		int l;
 
-		sprintf(text, "%u", u);
-		l = static_cast<int>(strlen(text));
+		l = sprintf(text, "%u", u);
+		//l = static_cast<int>(strlen(text));
 		ensureAllocated(l + 1);
 		strcpy(m_data->data, text);
 		m_data->len = l;
@@ -291,7 +301,7 @@ namespace Arboria {
 	{
 		char text[64];
 		int l;
-		l = snprintf(text, sizeof(text), "%f", f);
+		l = String::snPrintf(text, sizeof(text), "%f", f);
 		while (l > 0 && text[l - 1] == '0') text[--l] = '\0';
 		while (l > 0 && text[l - 1] == '.') text[--l] = '\0';
 		ensureAllocated(l + 1);
@@ -476,6 +486,7 @@ namespace Arboria {
 	inline void String::empty() {
 		if (m_data->data != emptyString) {
 			delete[] m_data->data;
+			m_data->data = NULL;
 		}
 	}
 
@@ -502,19 +513,28 @@ namespace Arboria {
 		int i;
 
 		ensureAllocated(newLen + 1);
-		strcat(m_data->data, text.c_str());
+		for (i = 0; text[i]; i++) {
+			m_data->data[m_data->len+i] = text[i];
+		}
+		
 		m_data->len = newLen;
+		m_data->data[m_data->len] = '\0';
 	}
 
 	inline void String::append(const char* text) {
 		assert(text);
 		int newLen;
+		int i;
 
 		if (text) {
-			newLen = length() +static_cast<int>(strlen(text));
+			newLen = length() + static_cast<int>(strlen(text));
 			ensureAllocated(newLen + 1);
-			strcat(m_data->data, text);
+			for (i = 0; text[i]; i++) {
+				m_data->data[m_data->len+i] = text[i];
+			}
+
 			m_data->len = newLen;
+			m_data->data[m_data->len] = '\0';
 		}
 	}
 
@@ -528,8 +548,8 @@ namespace Arboria {
 			for (i = 0; text[i] && i < index; i++) {
 				m_data->data[m_data->len + i] = text[i];
 			}
-			m_data->data[newLen] = '\0';
 			m_data->len = newLen;
+			m_data->data[newLen] = '\0';
 		}
 	}
 
